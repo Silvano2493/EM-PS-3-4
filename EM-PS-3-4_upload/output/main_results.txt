@@ -1,0 +1,91 @@
+Replication of H&B (1994) Table 3 -- Wooldridge 'beauty' data
+
+men_0    belavg  -0.199 (0.060) [0.059]  abvavg  -0.044 (0.042) [0.043]  R2 0.013  pF 0.0041  pF_rob 0.0036  N 824
+women_0  belavg  -0.138 (0.076) [0.075]  abvavg   0.034 (0.055) [0.056]  R2 0.010  pF 0.1018  pF_rob 0.0999  N 436
+men_A    belavg  -0.143 (0.051) [0.050]  abvavg  -0.001 (0.037) [0.038]  R2 0.308  pF 0.0167  pF_rob 0.0143  N 824
+women_A  belavg  -0.115 (0.066) [0.059]  abvavg   0.058 (0.049) [0.052]  R2 0.300  pF 0.0504  pF_rob 0.0317  N 436
+men_B    belavg  -0.157 (0.051) [0.050]  abvavg  -0.005 (0.037) [0.038]  R2 0.310  pF 0.0077  pF_rob 0.0064  N 824
+women_B  belavg  -0.123 (0.066) [0.061]  abvavg   0.061 (0.049) [0.051]  R2 0.302  pF 0.0348  pF_rob 0.0243  N 436
+
+Percent effects 100*(exp(b)-1), spec B:
+men_B : -14.6 -0.5 
+women_B : -11.5 6.3 
+
+Full output, spec B (men):
+
+Call:
+lm(formula = f, data = data)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-1.41600 -0.27439  0.00033  0.24564  1.81325 
+
+Coefficients:
+              Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  0.9287315  0.0938211   9.899  < 2e-16 ***
+belavg      -0.1573118  0.0510857  -3.079 0.002145 ** 
+abvavg      -0.0047121  0.0367456  -0.128 0.897995    
+exper        0.0488964  0.0056045   8.725  < 2e-16 ***
+expersq     -0.0008030  0.0001194  -6.723 3.37e-11 ***
+union        0.1101491  0.0355260   3.101 0.001999 ** 
+goodhlth     0.0245269  0.0678975   0.361 0.718019    
+black       -0.3175837  0.0735860  -4.316 1.79e-05 ***
+married      0.0864740  0.0428255   2.019 0.043795 *  
+south        0.1057615  0.0420279   2.516 0.012047 *  
+bigcity      0.2893667  0.0453693   6.378 3.02e-10 ***
+smllcity     0.1511580  0.0375861   4.022 6.32e-05 ***
+service     -0.2238022  0.0435315  -5.141 3.43e-07 ***
+hs           0.0986232  0.0460982   2.139 0.032701 *  
+somecol      0.1781133  0.0522696   3.408 0.000688 ***
+college      0.4618556  0.0555539   8.314 3.92e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 0.4529 on 808 degrees of freedom
+Multiple R-squared:   0.31,	Adjusted R-squared:  0.2972 
+F-statistic:  24.2 on 15 and 808 DF,  p-value: < 2.2e-16
+
+
+Full output, spec B (women):
+
+Call:
+lm(formula = f, data = data)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-1.25643 -0.24674  0.03916  0.27437  2.56224 
+
+Coefficients:
+              Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  0.5460042  0.1124852   4.854 1.71e-06 ***
+belavg      -0.1226737  0.0664364  -1.846 0.065525 .  
+abvavg       0.0610359  0.0488268   1.250 0.211978    
+exper        0.0294083  0.0071499   4.113 4.70e-05 ***
+expersq     -0.0004990  0.0001744  -2.861 0.004431 ** 
+union        0.2982170  0.0545947   5.462 8.06e-08 ***
+goodhlth     0.1441929  0.0813305   1.773 0.076966 .  
+black        0.1007183  0.0712307   1.414 0.158110    
+married     -0.0399099  0.0443351  -0.900 0.368536    
+south       -0.0114875  0.0598892  -0.192 0.847982    
+bigcity      0.1827599  0.0637854   2.865 0.004376 ** 
+smllcity     0.0142164  0.0507048   0.280 0.779327    
+service     -0.0924884  0.0475044  -1.947 0.052207 .  
+hs           0.2418156  0.0644161   3.754 0.000199 ***
+somecol      0.3660885  0.0704847   5.194 3.22e-07 ***
+college      0.6228726  0.0794486   7.840 3.75e-14 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 0.4459 on 420 degrees of freedom
+Multiple R-squared:  0.3017,	Adjusted R-squared:  0.2768 
+F-statistic:  12.1 on 15 and 420 DF,  p-value: < 2.2e-16
+
+
+Looks distribution (%), by sex:
+   
+     Men Women
+  1  1.0   1.1
+  2 10.7  12.4
+  3 59.3  53.4
+  4 27.7  31.2
+  5  1.3   1.8
