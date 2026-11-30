@@ -4,12 +4,10 @@
 #
 # Data: Wooldridge subsample of the 1977 QES ("beauty"), 1,260 workers.
 #   R:   install.packages("wooldridge"); data("beauty", package = "wooldridge")
-#   The script falls back to data/beauty.csv (same data) if the package is
-#   missing. Run from the project root:  Rscript code/01_main_result.R
+#   The script falls back to beauty.csv (same data) if the package is
+#   missing. Run from the repository root:  Rscript 01_main_result.R
 #
-# Output: tables/main.tex, figures/fig1_coefplot.(pdf|png),
-#         output/main_results.txt,
-#         output/sessionInfo.txt
+# Output: main.tex, fig1_coefplot.(pdf|png), main_results.txt, sessionInfo.txt
 # Packages: sandwich, lmtest, ggplot2
 # =============================================================================
 
@@ -19,16 +17,13 @@ suppressPackageStartupMessages({
   library(ggplot2)
 })
 
-dir.create("tables",  showWarnings = FALSE)
-dir.create("figures", showWarnings = FALSE)
-dir.create("output",  showWarnings = FALSE)
 
 # --- 1. Load data -------------------------------------------------------------
 if (requireNamespace("wooldridge", quietly = TRUE)) {
   data("beauty", package = "wooldridge")
   d <- beauty
 } else {
-  d <- read.csv("data/beauty.csv")
+  d <- read.csv("beauty.csv")
 }
 stopifnot(nrow(d) == 1260, !anyNA(d))
 
@@ -91,7 +86,7 @@ paper <- list(
 )
 
 # --- 4. Console / text output -------------------------------------------------
-sink("output/main_results.txt")
+sink("main_results.txt")
 cat("Replication of H&B (1994) Table 3 -- Wooldridge 'beauty' data\n\n")
 for (nm in names(res)) {
   r <- res[[nm]]
@@ -148,7 +143,7 @@ tex <- c(
   "\\bottomrule",
   "\\end{tabular}"
 )
-writeLines(tex, "tables/main.tex")
+writeLines(tex, "main.tex")
 
 # --- 6. Figure 1: coefficient plot, paper vs. replication ---------------------
 mk <- function(src, sex, r) data.frame(
@@ -177,9 +172,9 @@ g1 <- ggplot(cp, aes(x = term, y = b, colour = source)) +
   theme_bw(base_size = 11) +
   theme(legend.position = "bottom", panel.grid.minor = element_blank(),
         strip.background = element_rect(fill = "grey95"))
-ggsave("figures/fig1_coefplot.pdf", g1, width = 7, height = 3.8)
-ggsave("figures/fig1_coefplot.png", g1, width = 7, height = 3.8, dpi = 300)
+ggsave("fig1_coefplot.pdf", g1, width = 7, height = 3.8)
+ggsave("fig1_coefplot.png", g1, width = 7, height = 3.8, dpi = 300)
 
 
-writeLines(capture.output(sessionInfo()), "output/sessionInfo.txt")
+writeLines(capture.output(sessionInfo()), "sessionInfo.txt")
 cat("Done.\n")

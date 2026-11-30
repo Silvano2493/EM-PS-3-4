@@ -19,31 +19,28 @@ This runs the two scripts in order. All paths are relative to the repository roo
 
 | Script | Produces | Report section |
 |---|---|---|
-| `code/01_main_result.R` | Table 1 (`tables/main.tex`), Figure 1 (`figures/fig1_coefplot.pdf/.png`), full regression output (`output/main_results.txt`) | 3 Main Result |
+| `01_main_result.R` | Table 1 (`main.tex`), Figure 1 (`fig1_coefplot.pdf/.png`), full regression output (`main_results.txt`) | 3 Main Result |
 | `Extension.R` | Table 2: triple interactions looks × service × female (printed with `modelsummary`) | 5 Extension |
 
 ## Data
 
-We use the `beauty` data set from Wooldridge, *Introductory Econometrics: A Modern Approach*, as distributed in the R package [`wooldridge`](https://CRAN.R-project.org/package=wooldridge): a subsample of the 1977 Quality of Employment Survey with 1,260 workers (824 men, 436 women). A copy is in `data/beauty.csv`; `01_main_result.R` uses the package if it is installed and the CSV otherwise. The raw data are never modified: all variable construction happens in the code.
+We use the `beauty` data set from Wooldridge, *Introductory Econometrics: A Modern Approach*, as distributed in the R package [`wooldridge`](https://CRAN.R-project.org/package=wooldridge): a subsample of the 1977 Quality of Employment Survey with 1,260 workers (824 men, 436 women). A copy is in `beauty.csv`; `01_main_result.R` uses the package if it is installed and the CSV otherwise. The raw data are never modified: all variable construction happens in the code.
 
 Note: in this data set `looks` runs from 1 = homely to 5 = strikingly attractive, the reverse of the paper's Table 1. `belavg` = looks ≤ 2 and `abvavg` = looks ≥ 4.
 
-## Folder structure
+## Files
+
+All files are in the repository root.
 
 ```
-run_all.sh              master script (runs everything in order)
+run_all.sh              master script (runs both R scripts in order)
+01_main_result.R        variable construction, regressions, Table 1, Figure 1
 Extension.R             extended model with triple interactions, Table 2
-code/
-  01_main_result.R      variable construction, regressions, Table 1, Figure 1
-data/
-  beauty.csv            raw data (unmodified)
-tables/
-  main.tex              Table 1
-figures/
-  fig1_coefplot.pdf/.png   Figure 1
-output/
-  main_results.txt      full regression output, F tests, percentage effects
-  sessionInfo.txt       R and package versions used
+beauty.csv              raw data (unmodified)
+main.tex                Table 1
+fig1_coefplot.pdf/.png  Figure 1
+main_results.txt        full regression output, F tests, percentage effects
+sessionInfo.txt         R and package versions used
 ```
 
 ## Specifications
