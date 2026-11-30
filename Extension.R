@@ -21,5 +21,5 @@ modelsummary(
   vcov = "HC1",
   stars = c("*" = 0.1, "**" = 0.05, "***" = 0.01),
   gof_map = c("nobs", "r.squared", "adj.r.squared"),
-  title = "Triple-Interaction Estimates: Looks, Service Sector, and Gender",
+  title = "Triple-Interaction Estimates: Looks, Service Sector, and Gender"
 )
