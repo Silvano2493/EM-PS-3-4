@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beauty and the labour market</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: clamp(1rem, 4vw, 2.5rem) 1rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      color: #1e293b;
+      background-color: #eef2f7;
+    }
+
+    .page {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: clamp(1.25rem, 4vw, 2.5rem);
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    h1 {
+      margin: 0 0 1.25rem;
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+    }
+
+    h2 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.2rem, 2.6vw, 1.45rem);
+      line-height: 1.3;
+      color: #0f172a;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    /* ---------- Tabs ---------- */
+    .tab-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .tab-button {
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      padding: 0.55rem 1.15rem;
+      border: 1.5px solid #2563eb;
+      background-color: #ffffff;
+      color: #2563eb;
+    }
+
+    .tab-button:hover {
+      background-color: #eff6ff;
+    }
+
+    .tab-button[aria-selected="true"] {
+      background-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .tab-button[aria-selected="true"]:hover {
+      background-color: #1d4ed8;
+    }
+
+    .tab-button:focus-visible {
+      outline: 3px solid rgba(37, 99, 235, 0.35);
+      outline-offset: 2px;
+    }
+
+    .tab-section {
+      display: none;
+    }
+
+    .tab-section.active {
+      display: block;
+      animation: fade-in 0.25s ease;
+    }
+
+    @keyframes fade-in {
+      from { opacity: 0; transform: translateY(4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .lead {
+      font-size: 1.1rem;
+      color: #334155;
+    }
+
+    .lead + .lead {
+      margin-top: 1rem;
+    }
+
+    .question-list {
+      display: grid;
+      gap: 0.65rem;
+      margin: 0;
+      padding-left: 1.6rem;
+      font-size: 1.05rem;
+      color: #334155;
+    }
+
+    .question-list li {
+      padding-left: 0.25rem;
+    }
+
+    .question-list li::marker {
+      color: #2563eb;
+      font-weight: 700;
+    }
+
+    /* ---------- Results intro ---------- */
+    .intro {
+      max-width: 72ch;
+      color: #475569;
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+
+    /* ---------- Control checkbox ---------- */
+    .control-box {
+      margin-bottom: 1.5rem;
+      padding: 1rem 1.15rem;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+    }
+
+    .control-toggle {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .control-toggle input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      position: relative;
+      flex: 0 0 auto;
+      width: 22px;
+      height: 22px;
+      margin: 1px 0 0;
+      border: 2px solid #94a3b8;
+      border-radius: 6px;
+      background-color: #ffffff;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .control-toggle:hover input[type="checkbox"] {
+      border-color: #2563eb;
+    }
+
+    .control-toggle input[type="checkbox"]:checked {
+      border-color: #2563eb;
+      background-color: #2563eb;
+    }
+
+    .control-toggle input[type="checkbox"]:checked::after {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 1px;
+      width: 7px;
+      height: 12px;
+      border: solid #ffffff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    .control-toggle input[type="checkbox"]:focus-visible {
+      outline: 3px solid rgba(37, 99, 235, 0.35);
+      outline-offset: 2px;
+    }
+
+    .control-copy {
+      display: block;
+      max-width: 60ch;
+    }
+
+    .control-copy strong {
+      display: block;
+      font-size: 0.95rem;
+      color: #0f172a;
+    }
+
+    .control-desc {
+      display: block;
+      margin-top: 0.15rem;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+
+    /* ---------- Chart ---------- */
+    .chart-card {
+      padding: clamp(1rem, 3vw, 1.5rem);
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      background-color: #ffffff;
+    }
+
+    .chart-top-legend {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .swatch {
+      flex: 0 0 auto;
+      width: 14px;
+      height: 14px;
+      margin-top: 3px;
+      border-radius: 3px;
+    }
+
+    .swatch.men {
+      background-color: #2563eb;
+    }
+
+    .swatch.women {
+      background-color: #d97706;
+    }
+
+    .swatch.unclear {
+      background-color: rgba(100, 116, 139, 0.12);
+      border: 1.5px dashed #64748b;
+    }
+
+    .chart-area {
+      position: relative;
+      display: flex;
+      justify-content: space-around;
+      align-items: stretch;
+      height: 340px;
+      margin-left: 3.1rem;
+      padding: 0 0.75rem;
+      border-left: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .grid-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background-color: #eef2f7;
+      z-index: 0;
+    }
+
+    .grid-line.zero {
+      height: 1.5px;
+      background-color: #94a3b8;
+      z-index: 1;
+    }
+
+    .y-label {
+      position: absolute;
+      left: -3rem;
+      transform: translateY(-50%);
+      font-size: 0.75rem;
+      color: #64748b;
+      white-space: nowrap;
+    }
+
+    .y-label.strong {
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .category-group {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      gap: clamp(0.5rem, 2vw, 1.25rem);
+      width: 42%;
+      height: 100%;
+      z-index: 2;
+    }
+
+    .bar-column {
+      position: relative;
+      width: clamp(38px, 12vw, 68px);
+      height: 100%;
+    }
+
+    .bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      border-radius: 5px;
+      transition: top 0.4s ease, height 0.4s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .bar.men.clear {
+      background-color: #2563eb;
+      border: 1.5px solid #1d4ed8;
+    }
+
+    .bar.men.unclear {
+      background-color: rgba(37, 99, 235, 0.16);
+      border: 1.5px dashed #2563eb;
+    }
+
+    .bar.women.clear {
+      background-color: #d97706;
+      border: 1.5px solid #b45309;
+    }
+
+    .bar.women.unclear {
+      background-color: rgba(217, 119, 6, 0.16);
+      border: 1.5px dashed #d97706;
+    }
+
+    .bar-value {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 1px 4px;
+      border-radius: 4px;
+      background-color: rgba(255, 255, 255, 0.92);
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+
+    .bar.positive .bar-value {
+      bottom: 100%;
+      margin-bottom: 5px;
+    }
+
+    .bar.negative .bar-value {
+      top: 100%;
+      margin-top: 4px;
+    }
+
+    .x-labels {
+      display: flex;
+      justify-content: space-around;
+      margin-left: 3.1rem;
+      padding: 2.15rem 0.75rem 0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: center;
+      color: #334155;
+    }
+
+    .x-labels div {
+      width: 42%;
+    }
+
+    .legend-note {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 0.85rem;
+      padding-top: 1rem;
+      border-top: 1px solid #f1f5f9;
+      font-size: 0.82rem;
+      color: #475569;
+    }
+
+    .legend-note .swatch {
+      margin-top: 2px;
+    }
+
+    .footnote {
+      margin-top: 0.9rem;
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .chart-top-legend {
+        gap: 1rem;
+      }
+
+      .y-label {
+        left: -2.7rem;
+        font-size: 0.7rem;
+      }
+
+      .chart-area,
+      .x-labels {
+        margin-left: 2.8rem;
+      }
+
+      .bar-column {
+        width: clamp(32px, 9vw, 68px);
+      }
+
+      .category-group {
+        gap: 0.5rem;
+      }
+
+      .bar-value {
+        font-size: 0.72rem;
+      }
+
+      .bar {
+        border-radius: 4px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .y-label {
+        left: -2.4rem;
+        font-size: 0.68rem;
+      }
+
+      .chart-area,
+      .x-labels {
+        margin-left: 2.5rem;
+      }
+
+      .bar-column {
+        width: 30px;
+      }
+
+      .category-group {
+        gap: 6px;
+      }
+
+      .bar-value {
+        font-size: 0.68rem;
+        padding: 1px 2px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <header>
+      <h1>Beauty and the labour market</h1>
+
+      <div class="tab-buttons" role="tablist" aria-label="Sections">
+        <button id="btn-paper" class="tab-button" type="button" role="tab"
+                aria-selected="true" aria-controls="tab-paper"
+                onclick="showTab('paper')">Paper</button>
+        <button id="btn-results" class="tab-button" type="button" role="tab"
+                aria-selected="false" aria-controls="tab-results"
+                onclick="showTab('results')">Results</button>
+        <button id="btn-questions" class="tab-button" type="button" role="tab"
+                aria-selected="false" aria-controls="tab-questions"
+                onclick="showTab('questions')">Exam-Questions</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- ---------- Paper ---------- -->
+      <section id="tab-paper" class="tab-section active" role="tabpanel" aria-labelledby="btn-paper">
+        <p class="lead">The paper investigates whether a persons physical appearance affects their wage by comparing both below-average and above-average looking individuals with average-looking individuals of the same gender.</p>
+        <p class="lead">For the raw pay difference we don't take into account other factors that have an influence on wages. Below-average looking men earn 18.0% less than average-looking men. For below-average looking women and above-average looking men and women, the differences are not statistically significant.</p>
+        <p class="lead">If we take into account other factors that influence wages, for example education and experience, the pay differenceis smaller but statistically more significant. Below-average looking men earn 14.6% less and below-average looking women earn 11.5% less than their respective average looking counterparts of the same gender. But for above-average looking individuals there's again no significant difference.</p>
+      </section>
+
+      <!-- ---------- Results ---------- -->
+      <section id="tab-results" class="tab-section" role="tabpanel" aria-labelledby="btn-results">
+        <h2>Effect on wage relative to average looking men/women</h2>
+        <p class="intro">
+          The bars show the effect on wages of below-average and above-average looking individuals compared to an average-looking person of the same gender. A negative number means lower pay; a positive number means
+          higher pay.
+        </p>
+
+        <div class="control-box">
+          <label class="control-toggle" for="ctrl-controls">
+            <input type="checkbox" id="ctrl-controls"
+                   onchange="updateChart(this.checked ? 'controls' : 'none')">
+            <span class="control-copy">
+              <strong>Add control variables</strong>
+              <span id="control-help" class="control-desc">Raw pay difference, without taking other influences into account.</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-top-legend" aria-hidden="true">
+            <div class="legend-item"><span class="swatch men"></span> Men</div>
+            <div class="legend-item"><span class="swatch women"></span> Women</div>
+          </div>
+
+          <div class="chart-area" id="chart" role="group"
+               aria-label="Bar chart showing the effect on wage relative to average-looking men and women">
+            <!-- Horizontal guide lines -->
+            <span class="grid-line" style="top: 0%;"></span>
+            <span class="grid-line zero" style="top: 33.3333%;"></span>
+            <span class="grid-line" style="top: 66.6666%;"></span>
+
+            <!-- Y-axis labels: +10% down to -20% -->
+            <span class="y-label" style="top: 0%;">+10%</span>
+            <span class="y-label strong" style="top: 33.3333%;">0%</span>
+            <span class="y-label" style="top: 66.6666%;">&minus;10%</span>
+            <span class="y-label" style="top: 100%;">&minus;20%</span>
+
+            <!-- Below-average looks -->
+            <div class="category-group">
+              <div class="bar-column"><div id="bar-men-below" class="bar men"></div></div>
+              <div class="bar-column"><div id="bar-women-below" class="bar women"></div></div>
+            </div>
+
+            <!-- Above-average looks -->
+            <div class="category-group">
+              <div class="bar-column"><div id="bar-men-above" class="bar men"></div></div>
+              <div class="bar-column"><div id="bar-women-above" class="bar women"></div></div>
+            </div>
+          </div>
+
+          <div class="x-labels" aria-hidden="true">
+            <div>Below-average looks</div>
+            <div>Above-average looks</div>
+          </div>
+
+          <div class="legend-note">
+            <div class="legend-item">
+              <span class="swatch men" aria-hidden="true"></span>
+              <span>a clear result &mdash; unlikely to be coincidental.</span>
+            </div>
+            <div class="legend-item">
+              <span class="swatch unclear" aria-hidden="true"></span>
+              <span>not clear &mdash; the difference could be coincidental.</span>
+            </div>
+          </div>
+        </div>
+
+        <p id="chart-status" class="sr-only" aria-live="polite">
+          Showing results without control variables.
+        </p>
+      </section>
+
+      <!-- ---------- Exam-Questions ---------- -->
+      <section id="tab-questions" class="tab-section" role="tabpanel" aria-labelledby="btn-questions">
+        <h2>Exam-Style Questions for practice</h2>
+        <ol class="question-list">
+          <li>Question 1</li>
+          <li>Question 2</li>
+          <li>Question 3</li>
+        </ol>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    /* ---------------------------------------------------------
+       Data from results.xlsx
+       Values are the percentage difference in wage compared with
+       an average-looking person of the same gender.
+       clear = true  -> the result is statistically significant
+       clear = false -> the result is NOT statistically significant
+       (Only the "0" and "B" columns are used; "A" is ignored.)
+       --------------------------------------------------------- */
+    const data = {
+      none: {
+        menBelow:   { value: -18.0, clear: true  },
+        womenBelow: { value: -12.9, clear: false },
+        menAbove:   { value: -4.3,  clear: false },
+        womenAbove: { value: 3.4,   clear: false }
+      },
+      controls: {
+        menBelow:   { value: -14.6, clear: true  },
+        womenBelow: { value: -11.5, clear: true  },
+        menAbove:   { value: -0.5,  clear: false },
+        womenAbove: { value: 6.3,   clear: false }
+      }
+    };
+
+    const helpText = {
+      none: 'Raw pay difference, without taking other influences into account.',
+      controls: 'Pay difference including other influences like education and experience.'
+    };
+
+    const chartLabels = {
+      menBelow: 'Men with below-average looks',
+      womenBelow: 'Women with below-average looks',
+      menAbove: 'Men with above-average looks',
+      womenAbove: 'Women with above-average looks'
+    };
+
+    /* The chart runs from +10% at the top to -20% at the bottom.
+       1 percentage point = 3.3333% of the chart height. */
+    const SCALE = 3.3333;
+    const ZERO = 33.3333;
+
+    function renderBar(elementId, gender, item, label) {
+      const el = document.getElementById(elementId);
+      const value = item.value;
+      const height = Math.max(Math.abs(value) * SCALE, 1.2);
+      const direction = value >= 0 ? 'positive' : 'negative';
+
+      el.className = 'bar ' + gender + ' ' + (item.clear ? 'clear' : 'unclear') + ' ' + direction;
+      el.style.height = height + '%';
+      el.style.top = (value >= 0 ? ZERO - height : ZERO) + '%';
+
+      const shownValue = (value > 0 ? '+' : '') + value.toFixed(1).replace('-', '\u2212') + '%';
+      el.innerHTML = '<span class="bar-value">' + shownValue + '</span>';
+      el.setAttribute('role', 'img');
+      el.setAttribute(
+        'aria-label',
+        label + ': ' + shownValue + '. ' +
+        (item.clear
+          ? 'Clear result, unlikely to be just chance.'
+          : 'Not a clear result; the difference could be chance.')
+      );
+    }
+
+    function updateChart(mode) {
+      const d = data[mode];
+
+      document.getElementById('ctrl-controls').checked = (mode === 'controls');
+      document.getElementById('control-help').textContent = helpText[mode];
+      document.getElementById('chart-status').textContent = mode === 'none'
+        ? 'Showing raw pay difference.'
+        : 'Showing pay difference including other influences.';
+
+      renderBar('bar-men-below', 'men', d.menBelow, chartLabels.menBelow);
+      renderBar('bar-women-below', 'women', d.womenBelow, chartLabels.womenBelow);
+      renderBar('bar-men-above', 'men', d.menAbove, chartLabels.menAbove);
+      renderBar('bar-women-above', 'women', d.womenAbove, chartLabels.womenAbove);
+    }
+
+    function showTab(tabName) {
+      document.querySelectorAll('.tab-section').forEach(function (section) {
+        section.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-button').forEach(function (button) {
+        button.setAttribute('aria-selected', 'false');
+      });
+
+      document.getElementById('tab-' + tabName).classList.add('active');
+      document.getElementById('btn-' + tabName).setAttribute('aria-selected', 'true');
+    }
+
+    /* Keyboard support: left/right arrows move between tabs. */
+    document.querySelector('.tab-buttons').addEventListener('keydown', function (event) {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+
+      const tabs = Array.from(document.querySelectorAll('.tab-button'));
+      const current = tabs.indexOf(document.activeElement);
+      if (current === -1) return;
+
+      event.preventDefault();
+      const next = event.key === 'ArrowRight'
+        ? (current + 1) % tabs.length
+        : (current - 1 + tabs.length) % tabs.length;
+
+      tabs[next].focus();
+      tabs[next].click();
+    });
+
+    /* Start with the raw ("No control variables") results. */
+    updateChart('none');
+  </script>
+</body>
+</html>
