@@ -417,6 +417,90 @@
       color: #64748b;
     }
 
+    /* ---------- Exam questions ---------- */
+    .question {
+      margin-top: 1.25rem;
+      padding: clamp(1rem, 3vw, 1.4rem);
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+    }
+
+    .question h3 {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0 0 0.6rem;
+      font-size: 1.05rem;
+      color: #0f172a;
+    }
+
+    .question > p {
+      margin-bottom: 0.6rem;
+      color: #334155;
+    }
+
+    .q-num {
+      color: #2563eb;
+    }
+
+    .level {
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .level.easy   { background-color: #dcfce7; color: #166534; }
+    .level.medium { background-color: #fef3c7; color: #92400e; }
+    .level.hard   { background-color: #fee2e2; color: #991b1b; }
+
+    .parts {
+      display: grid;
+      gap: 0.9rem;
+      margin: 0;
+      padding-left: 1.4rem;
+      list-style-type: lower-alpha;
+      color: #334155;
+    }
+
+    .parts li::marker {
+      font-weight: 700;
+      color: #2563eb;
+    }
+
+    details {
+      margin-top: 0.45rem;
+    }
+
+    summary {
+      display: inline-block;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #2563eb;
+    }
+
+    summary:hover {
+      text-decoration: underline;
+    }
+
+    details[open] summary {
+      margin-bottom: 0.4rem;
+    }
+
+    details p {
+      padding: 0.7rem 0.9rem;
+      background-color: #f8fafc;
+      border-left: 3px solid #2563eb;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92rem;
+    }
+
+    details p + p {
+      margin-top: 0.4rem;
+    }
+
     /* ---------- Results table ---------- */
     .table-section {
       margin-top: 2rem;
@@ -706,11 +790,125 @@
       <!-- ---------- Exam-Questions ---------- -->
       <section id="tab-questions" class="tab-section" role="tabpanel" aria-labelledby="btn-questions">
         <h2>Exam-Style Questions for practice</h2>
-        <ol class="question-list">
-          <li>Question 1</li>
-          <li>Question 2</li>
-          <li>Question 3</li>
-        </ol>
+        <p class="intro">
+          Three questions in the style of the Empirical Methods exam, getting harder from one to the next. They use
+          the numbers in the table on the Results tab. Try each part yourself before you open the answer.
+        </p>
+
+        <article class="question">
+          <h3><span class="q-num">Question 1</span> Reading the results <span class="level easy">Easy</span></h3>
+          <p>In the regression with control variables for men, the coefficient on <em>below-average looks</em> is
+            &minus;0.157 with a standard error of 0.051. The dependent variable is the log hourly wage.</p>
+          <ol class="parts">
+            <li>What sign would you have expected for this coefficient before seeing the data? Why? (Two sentences max.)
+              <details><summary>Show answer</summary>
+                <p>Negative. Employers, co-workers or customers may prefer better-looking workers, either out of
+                  taste-based discrimination or because looks make a worker more productive in jobs with a lot of
+                  contact with people.</p>
+              </details>
+            </li>
+            <li>Interpret the coefficient in words. Is it statistically significant at the 5% level? Is it
+              economically significant?
+              <details><summary>Show answer</summary>
+                <p>Holding the other variables constant, men with below-average looks earn about 15.7 log points less
+                  than average-looking men. Exactly, this is 100&nbsp;&times;&nbsp;(e<sup>&minus;0.157</sup>&nbsp;&minus;&nbsp;1)
+                  = &minus;14.6%. The t-statistic is &minus;0.157 / 0.051 &asymp; &minus;3.1; since |t| &gt; 1.96,
+                  the effect is significant at the 5% level. It is also economically large: a gap of almost 15% is
+                  comparable to the pay gain from one to two extra years of schooling.</p>
+              </details>
+            </li>
+          </ol>
+        </article>
+
+        <article class="question">
+          <h3><span class="q-num">Question 2</span> Control variables and specification <span class="level medium">Medium</span></h3>
+          <ol class="parts">
+            <li>Without controls, the coefficient for men is &minus;0.199; with controls it is &minus;0.157. Using
+              the omitted variable bias formula, explain what this tells you about how the control variables are
+              related to looks and to wages.
+              <details><summary>Show answer</summary>
+                <p>The bias from leaving out a variable <em>w</em> is &gamma;&nbsp;&times;&nbsp;(slope of <em>w</em>
+                  on looks). Taken together, the controls (education, experience, &hellip;) raise wages (&gamma; &gt; 0)
+                  and are lower among men with below-average looks (negative relation). The product is negative, so
+                  leaving them out biases the estimate downwards, away from zero. Adding them moves the coefficient
+                  towards zero, from &minus;0.199 to &minus;0.157: part of the raw gap is explained by differences
+                  in these characteristics.</p>
+              </details>
+            </li>
+            <li>True, False or Uncertain? Explain briefly. &ldquo;For women, the coefficient is not significant at
+              the 5% level (p = 0.066). Therefore, the looks penalty is smaller for women than for men.&rdquo;
+              <details><summary>Show answer</summary>
+                <p>False. That one estimate is not significant says nothing about the <em>difference</em> between
+                  two groups, and the point estimates are close (&minus;0.157 for men, &minus;0.123 for women). The
+                  women&rsquo;s estimate is less precise mainly because the sample is smaller (436 vs. 824). To test
+                  whether the penalty differs, pool men and women, add an interaction <em>below-average looks
+                  &times; female</em>, and test whether its coefficient is zero.</p>
+              </details>
+            </li>
+            <li>A friend says: &ldquo;Just collect panel data on the same workers over several years and add
+              individual fixed effects. That removes all unobserved ability, so you get the causal effect of
+              looks.&rdquo; Do you agree?
+              <details><summary>Show answer</summary>
+                <p>No. Fixed effects only use variation <em>within</em> a person over time. Looks hardly change over
+                  a few years, so they are absorbed by the individual fixed effect together with ability, and the
+                  coefficient on looks cannot be estimated. Fixed effects would only help if looks (or their rating)
+                  actually changed within a person, and then one would have to ask why they changed.</p>
+              </details>
+            </li>
+          </ol>
+        </article>
+
+        <article class="question">
+          <h3><span class="q-num">Question 3</span> What do we really learn? <span class="level hard">Hard</span></h3>
+          <ol class="parts">
+            <li>Consider two problems with the estimate of &minus;0.157 for men. First, self-confidence is not
+              observed: it raises wages and is plausibly lower among people with below-average looks. Second, looks
+              were rated only once, by a single interviewer, so the looks variable is measured with error. Assume
+              this error is classical. In which direction does each problem bias the estimate? Can you tell whether
+              the true penalty is larger or smaller than &minus;0.157? What would you need to know?
+              <details><summary>Show answer</summary>
+                <p><strong>Omitted self-confidence:</strong> &gamma; &gt; 0 and confidence is negatively related to
+                  below-average looks, so the bias is negative. The estimate is pushed away from zero and overstates
+                  the penalty.</p>
+                <p><strong>Measurement error:</strong> classical error in the explanatory variable causes attenuation
+                  bias. The estimate is pushed towards zero and understates the penalty.</p>
+                <p>The two biases go in opposite directions, so without more information we cannot tell whether the
+                  true penalty is larger or smaller than &minus;0.157. It depends on which bias is bigger: how
+                  strongly confidence is related to looks and to wages, versus how noisy the rating is compared with
+                  the true differences in looks. A second, independent rating of each person would show how noisy
+                  the ratings are (by how much two raters agree), and a measure of confidence could be added to the
+                  regression directly.</p>
+              </details>
+            </li>
+            <li>If the penalty came from customers preferring good-looking staff, it should be larger in service
+              jobs, where workers deal with customers. In a pooled regression with interactions, the
+              <em>additional</em> penalty for men with below-average looks in service jobs is &minus;0.043
+              (robust SE 0.125). Only 154 of the 824 men work in service jobs. Can we conclude that customer
+              discrimination plays no role? Give two reasons.
+              <details><summary>Show answer</summary>
+                <p>No. <strong>(1) Low precision:</strong> the standard error is very large because few men work in
+                  service jobs. The 95% confidence interval runs from about &minus;0.29 to +0.20, so it contains
+                  zero but also large extra penalties. Not rejecting zero is not evidence that the effect is
+                  zero.</p>
+                <p><strong>(2) Sorting:</strong> people with below-average looks may avoid service jobs precisely
+                  because they would be penalised there, and those who stay may have other strengths that make up for
+                  it. Then the workers we observe in service jobs are not a random sample, and the comparison is
+                  biased towards finding no extra penalty.</p>
+              </details>
+            </li>
+            <li>Describe an ideal study to estimate the causal effect of looks on pay, with no limits on data or
+              money. What would it measure, and what can it not tell us?
+              <details><summary>Show answer</summary>
+                <p>For example, a correspondence experiment: send many identical job applications that differ only
+                  in a photo, with photos of different attractiveness assigned at random, and record callbacks and
+                  wage offers. Random assignment means looks are unrelated to ability, confidence or anything else,
+                  so the difference is causal. The limit is that it only measures hiring: it says nothing about pay
+                  over a career, or about how much of the effect works through confidence or skills that people
+                  build up because of how others treat them.</p>
+              </details>
+            </li>
+          </ol>
+        </article>
       </section>
     </main>
   </div>
