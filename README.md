@@ -7,6 +7,11 @@ Problem Set 3: replication of
 
 The original authors did not publish a replication package; we did not use any code by the authors.
 
+Problem Set 4: interactive website about the paper, live at
+**https://silvano2493.github.io/EM-PS-3-4/** (source: `index.html`, a single self-contained page with no external libraries, served by GitHub Pages from the repository root).
+
+The website shows a non-technical summary of the paper, a bar chart and a regression table of the looks effects by sex (a checkbox switches both between the raw differences and the estimates with controls), and three exam-style questions. The numbers in `index.html` are copied from `main_results.txt` (specifications 0 and B, see below).
+
 ## How to run
 
 From the repository root:
@@ -37,6 +42,12 @@ run_all.sh              master script (runs both R scripts in order)
 01_main_result.R        variable construction, regressions, Table 1, Figure 1
 Extension.R             extended model with triple interactions, Table 2
 beauty.csv              raw data (unmodified)
+index.html              Problem Set 4 website (GitHub Pages)
+```
+
+Running `run_all.sh` creates these outputs in the repository root:
+
+```
 main.tex                Table 1
 fig1_coefplot.pdf/.png  Figure 1
 main_results.txt        full regression output, F tests, percentage effects

@@ -257,6 +257,11 @@
       border: 1.5px dashed #64748b;
     }
 
+    .swatch.weak {
+      background-color: rgba(100, 116, 139, 0.45);
+      border: 1.5px solid #64748b;
+    }
+
     .chart-area {
       position: relative;
       display: flex;
@@ -342,6 +347,16 @@
       border: 1.5px dashed #d97706;
     }
 
+    .bar.men.weak {
+      background-color: rgba(37, 99, 235, 0.5);
+      border: 1.5px solid #2563eb;
+    }
+
+    .bar.women.weak {
+      background-color: rgba(217, 119, 6, 0.5);
+      border: 1.5px solid #d97706;
+    }
+
     .bar-value {
       position: absolute;
       left: 50%;
@@ -399,6 +414,76 @@
     .footnote {
       margin-top: 0.9rem;
       font-size: 0.8rem;
+      color: #64748b;
+    }
+
+    /* ---------- Results table ---------- */
+    .table-section {
+      margin-top: 2rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+    }
+
+    .results-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .results-table th,
+    .results-table td {
+      padding: 0.6rem 0.8rem;
+      text-align: right;
+      border-bottom: 1px solid #f1f5f9;
+      white-space: nowrap;
+    }
+
+    .results-table th:first-child,
+    .results-table td:first-child {
+      text-align: left;
+    }
+
+    .results-table thead th {
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-weight: 700;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .results-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .results-table .group-row td {
+      background-color: #f8fafc;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .results-table .muted {
+      color: #64748b;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .badge.clear   { background-color: #dcfce7; color: #166534; }
+    .badge.weak    { background-color: #fef3c7; color: #92400e; }
+    .badge.unclear { background-color: #f1f5f9; color: #475569; }
+
+    .citation {
+      margin: 0 0 1.25rem;
+      font-size: 0.9rem;
       color: #64748b;
     }
 
@@ -501,9 +586,11 @@
     <main>
       <!-- ---------- Paper ---------- -->
       <section id="tab-paper" class="tab-section active" role="tabpanel" aria-labelledby="btn-paper">
-        <p class="lead">The paper investigates whether a persons physical appearance affects their wage by comparing both below-average and above-average looking individuals with average-looking individuals of the same gender.</p>
-        <p class="lead">For the raw pay difference we don't take into account other factors that have an influence on wages. Below-average looking men earn 18.0% less than average-looking men. For below-average looking women and above-average looking men and women, the differences are not statistically significant.</p>
-        <p class="lead">If we take into account other factors that influence wages, for example education and experience, the pay differenceis smaller but statistically more significant. Below-average looking men earn 14.6% less and below-average looking women earn 11.5% less than their respective average looking counterparts of the same gender. But for above-average looking individuals there's again no significant difference.</p>
+        <h2>Does your appearance affect your pay?</h2>
+        <p class="citation">Hamermesh, D. S., &amp; Biddle, J. E. (1994). Beauty and the labor market. <em>American Economic Review</em>, 84(5), 1174&ndash;1194.</p>
+        <p class="lead">The paper investigates whether a person's physical appearance affects their wage by comparing both below-average and above-average looking individuals with average-looking individuals of the same gender.</p>
+        <p class="lead">For the raw pay difference we don't take into account other factors that have an influence on wages. Below-average looking men earn 18.0% less than average-looking men. Below-average looking women earn 12.9% less, but this result is only weakly significant. For above-average looking men and women, the differences are not statistically significant.</p>
+        <p class="lead">If we take into account other factors that influence wages, for example education and experience, the pay difference is smaller. Below-average looking men earn 14.6% less and below-average looking women earn 11.5% less than their respective average-looking counterparts of the same gender. The result for men is clear, the one for women again only weakly significant. For above-average looking individuals there's again no significant difference.</p>
       </section>
 
       <!-- ---------- Results ---------- -->
@@ -568,10 +655,47 @@
               <span>a clear result &mdash; unlikely to be coincidental.</span>
             </div>
             <div class="legend-item">
+              <span class="swatch weak" aria-hidden="true"></span>
+              <span>weak evidence &mdash; a gap this large would arise by chance in less than 1 in 10 samples, but not less than 1 in 20.</span>
+            </div>
+            <div class="legend-item">
               <span class="swatch unclear" aria-hidden="true"></span>
               <span>not clear &mdash; the difference could be coincidental.</span>
             </div>
           </div>
+        </div>
+
+        <div class="table-section">
+          <h2>The numbers behind the chart</h2>
+          <p class="intro">
+            The table shows the same estimates as the chart, plus how precise they are. The checkbox above switches
+            the table too. &ldquo;Estimate&rdquo; is the coefficient from the regression of log hourly wages; the
+            percentage in the next column is the pay difference it implies. A smaller standard error means a more
+            precise estimate.
+          </p>
+          <div class="table-wrap">
+            <table class="results-table" aria-describedby="table-note">
+              <thead>
+                <tr>
+                  <th scope="col">Looks (vs. average)</th>
+                  <th scope="col">Estimate</th>
+                  <th scope="col">Standard error</th>
+                  <th scope="col">Pay difference</th>
+                  <th scope="col">p-value</th>
+                  <th scope="col">Evidence</th>
+                </tr>
+              </thead>
+              <tbody id="results-body"></tbody>
+            </table>
+          </div>
+          <p id="table-note" class="footnote">
+            OLS regressions of log hourly wages, estimated separately for men (N = 824) and women (N = 436), 1977
+            Quality of Employment Survey (Wooldridge subsample). With controls: experience and its square, union,
+            good health, race, married, South, big city, small city, service industry, and education dummies (high
+            school, some college, college). Conventional standard errors, as in the paper. Pay difference =
+            100&nbsp;&times;&nbsp;(e<sup>estimate</sup>&nbsp;&minus;&nbsp;1). Clear: p&nbsp;&lt;&nbsp;0.05; weak:
+            p&nbsp;&lt;&nbsp;0.10.
+          </p>
         </div>
 
         <p id="chart-status" class="sr-only" aria-live="polite">
@@ -593,27 +717,85 @@
 
   <script>
     /* ---------------------------------------------------------
-       Data from results.xlsx
-       Values are the percentage difference in wage compared with
-       an average-looking person of the same gender.
-       clear = true  -> the result is statistically significant
-       clear = false -> the result is NOT statistically significant
-       (Only the "0" and "B" columns are used; "A" is ignored.)
+       Results from 01_main_result.R (main_results.txt):
+       none     = spec 0 (no controls, raw differences)
+       controls = spec B (all controls, education as dummies)
+       coef  = OLS coefficient on log hourly wage
+       se    = conventional standard error (as in the paper)
+       p     = two-sided p-value
+       value = percentage difference in wage compared with an
+               average-looking person of the same gender,
+               100 * (exp(coef) - 1)
+       level is derived from p: clear (p < 0.05),
+               weak (p < 0.10), unclear (otherwise)
        --------------------------------------------------------- */
     const data = {
       none: {
-        menBelow:   { value: -18.0, clear: true  },
-        womenBelow: { value: -12.9, clear: false },
-        menAbove:   { value: -4.3,  clear: false },
-        womenAbove: { value: 3.4,   clear: false }
+        menBelow:   { coef: -0.199, se: 0.060, p: 0.001, value: -18.0 },
+        womenBelow: { coef: -0.138, se: 0.076, p: 0.072, value: -12.9 },
+        menAbove:   { coef: -0.044, se: 0.042, p: 0.300, value: -4.3  },
+        womenAbove: { coef:  0.034, se: 0.055, p: 0.544, value: 3.4   },
+        r2: { men: 0.013, women: 0.010 }
       },
       controls: {
-        menBelow:   { value: -14.6, clear: true  },
-        womenBelow: { value: -11.5, clear: true  },
-        menAbove:   { value: -0.5,  clear: false },
-        womenAbove: { value: 6.3,   clear: false }
+        menBelow:   { coef: -0.157, se: 0.051, p: 0.002, value: -14.6 },
+        womenBelow: { coef: -0.123, se: 0.066, p: 0.066, value: -11.5 },
+        menAbove:   { coef: -0.005, se: 0.037, p: 0.898, value: -0.5  },
+        womenAbove: { coef:  0.061, se: 0.049, p: 0.212, value: 6.3   },
+        r2: { men: 0.310, women: 0.302 }
       }
     };
+
+    const N = { men: 824, women: 436 };
+
+    function levelOf(p) {
+      return p < 0.05 ? 'clear' : (p < 0.10 ? 'weak' : 'unclear');
+    }
+
+    const levelText = {
+      clear: 'Clear',
+      weak: 'Weak',
+      unclear: 'Not clear'
+    };
+
+    const levelAria = {
+      clear: 'Clear result, unlikely to be just chance.',
+      weak: 'Weak evidence; could still be chance.',
+      unclear: 'Not a clear result; the difference could be chance.'
+    };
+
+    function minus(s) {
+      return s.replace('-', '−');
+    }
+
+    function renderTable(d) {
+      const rows = [
+        { group: 'Men', key: 'men' },
+        { label: 'Below-average looks', item: d.menBelow },
+        { label: 'Above-average looks', item: d.menAbove },
+        { group: 'Women', key: 'women' },
+        { label: 'Below-average looks', item: d.womenBelow },
+        { label: 'Above-average looks', item: d.womenAbove }
+      ];
+
+      document.getElementById('results-body').innerHTML = rows.map(function (r) {
+        if (r.group) {
+          return '<tr class="group-row"><td colspan="6">' + r.group +
+            ' <span class="muted">(N = ' + N[r.key] + ', R² = ' + d.r2[r.key].toFixed(3) + ')</span></td></tr>';
+        }
+        const it = r.item;
+        const lvl = levelOf(it.p);
+        const pct = (it.value > 0 ? '+' : '') + minus(it.value.toFixed(1)) + '%';
+        return '<tr>' +
+          '<td>' + r.label + '</td>' +
+          '<td>' + minus(it.coef.toFixed(3)) + '</td>' +
+          '<td class="muted">(' + it.se.toFixed(3) + ')</td>' +
+          '<td>' + pct + '</td>' +
+          '<td>' + it.p.toFixed(3) + '</td>' +
+          '<td><span class="badge ' + lvl + '">' + levelText[lvl] + '</span></td>' +
+          '</tr>';
+      }).join('');
+    }
 
     const helpText = {
       none: 'Raw pay difference, without taking other influences into account.',
@@ -638,7 +820,8 @@
       const height = Math.max(Math.abs(value) * SCALE, 1.2);
       const direction = value >= 0 ? 'positive' : 'negative';
 
-      el.className = 'bar ' + gender + ' ' + (item.clear ? 'clear' : 'unclear') + ' ' + direction;
+      const level = levelOf(item.p);
+      el.className = 'bar ' + gender + ' ' + level + ' ' + direction;
       el.style.height = height + '%';
       el.style.top = (value >= 0 ? ZERO - height : ZERO) + '%';
 
@@ -647,10 +830,7 @@
       el.setAttribute('role', 'img');
       el.setAttribute(
         'aria-label',
-        label + ': ' + shownValue + '. ' +
-        (item.clear
-          ? 'Clear result, unlikely to be just chance.'
-          : 'Not a clear result; the difference could be chance.')
+        label + ': ' + shownValue + '. ' + levelAria[level]
       );
     }
 
@@ -667,6 +847,7 @@
       renderBar('bar-women-below', 'women', d.womenBelow, chartLabels.womenBelow);
       renderBar('bar-men-above', 'men', d.menAbove, chartLabels.menAbove);
       renderBar('bar-women-above', 'women', d.womenAbove, chartLabels.womenAbove);
+      renderTable(d);
     }
 
     function showTab(tabName) {
